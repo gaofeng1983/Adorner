@@ -8,4 +8,8 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Syncfusion.SfDiagram.WPF" Version="32.1.25" />
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,61 @@
+﻿<Window x:Class="adornerLer.Views.MainWindowView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:adornerLer"
+         xmlns:vm="clr-namespace:adornerLer.ViewModels"
+        xmlns:diagram="clr-namespace:Syncfusion.UI.Xaml.Diagram;assembly=Syncfusion.SfDiagram.Wpf"
+        mc:Ignorable="d"
+        Title='{Binding Title}' Height="450" Width="800">
+    <Window.Resources>
+        <DataTemplate x:Key="ParallelLineTemplate">
+            <Path 
+            Data="{Binding PathData}"
+            Stroke="{Binding Stroke}"
+            StrokeThickness="{Binding StrokeThickness}"
+            StrokeStartLineCap="Round"
+            StrokeEndLineCap="Round"/>
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="CanvasPanelTemplate">
+            <Canvas/>
+        </ItemsPanelTemplate>
+    </Window.Resources>
+    <Window.DataContext>
+        <vm:MainWindowViewModel />
+    </Window.DataContext>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+
+
+        </Grid.RowDefinitions>
+        <Button Grid.Row="0"  x:Name="MyButton" Content="点击显示选中框" Width="150" Height="50" Click="MyButton_Click" ></Button>
+        <Border Grid.Row="1" Margin="8" BorderBrush="LightGray" BorderThickness="1" CornerRadius="4">
+            <Grid>
+                <diagram:SfDiagram 
+                x:Name="Diagram"
+                 Nodes="{Binding Nodes}"
+                 Connectors="{Binding Connectors}"          
+                         Constraints="{Binding Constraints }"  
+                    ConnectorEditingCommand=""
+                   >
+
+                </diagram:SfDiagram>
+
+                <!--<AdornerDecorator>
+                    <ItemsControl 
+        ItemsSource="{Binding ParallelLines}"
+        ItemTemplate="{StaticResource ParallelLineTemplate}"
+        ItemsPanel="{StaticResource CanvasPanelTemplate}"
+        IsHitTestVisible="False"
+        Panel.ZIndex="9999"/>
+                </AdornerDecorator>-->
+
+            </Grid>
+            <!-- SfDiagram 画布 -->
+        </Border>
+    </Grid>
+</Window>
